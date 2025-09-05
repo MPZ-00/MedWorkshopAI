@@ -29,11 +29,16 @@ Get GGUF format models from Hugging Face:
 - **Clinical LLaMA** - Medical diagnosis conversations
 - **PMC-LLaMA** - Biomedical research paper analysis
 
-### Step 3: Set Up Research Workflow
-1. Search [PubMed](https://pubmed.ncbi.nlm.nih.gov/) for relevant medical literature
-   - OR try to use the [API](https://www.ncbi.nlm.nih.gov/books/NBK25497/)
-2. Copy abstracts from 2-3 most relevant papers
-3. Use structured prompts with your local AI model
+### Step 3: Set Up Holistic Research Workflow
+1. **Define patient context:** List all relevant factors (age, comorbidities, disabilities, lifestyle)
+2. **Search strategically:** Use multiple [PubMed](https://pubmed.ncbi.nlm.nih.gov/) searches:
+   - "[drug] [primary condition]"
+   - "[drug] [comorbidity] safety"
+   - "[drug] [disability] interaction"
+   - "[drug] smoking" (or other lifestyle factors)
+   - OR automate with the [PubMed API](https://www.ncbi.nlm.nih.gov/books/NBK25497/)
+3. **Copy relevant abstracts** from each search (2-3 per factor)
+4. **Use structured prompts** that include all patient context factors
 
 ## Example Workflow
 
@@ -42,6 +47,14 @@ Get GGUF format models from Hugging Face:
 You are a biomedical research assistant.
 Question: [Your specific question about drug repurposing/medical treatment]
 
+Patient Context (if applicable):
+- Age/demographics: [e.g., 45-year-old female]
+- Comorbidities: [e.g., diabetes, hypertension, ADHD]
+- Disabilities: [e.g., mobility limitations, cognitive disabilities]
+- Lifestyle factors: [e.g., smoking, alcohol use, exercise level]
+- Current medications: [list if relevant]
+- Other considerations: [e.g., pregnancy, allergies, occupation]
+
 Here are relevant PubMed abstracts:
 [Paste 2-3 abstracts here]
 
@@ -49,13 +62,18 @@ Please provide:
 - Summary of findings
 - Possible biological mechanisms
 - Known risks or unknowns
-- Considerations for patients with comorbidities
+- Specific considerations for the patient context provided
+- Drug interactions with current medications
+- Lifestyle/disability modifications needed
+- Contraindications based on comorbidities
 ```
 
 ### Sample Questions to Explore
-- "Could [existing drug] be repurposed for [specific condition]?"
-- "What are the interactions between [drug] and [comorbid condition]?"
-- "What treatment options exist for [rare disease] based on current research?"
+- "Could [existing drug] be repurposed for [specific condition] in patients with [comorbidity]?"
+- "What are the safety considerations for [drug] in patients with [disability/condition] who also smoke?"
+- "How does [treatment] effectiveness change in patients with multiple conditions like [condition A] and [condition B]?"
+- "What treatment options exist for [rare disease] in patients with mobility disabilities?"
+- "Are there drug interactions between [psychiatric medication] and [proposed treatment] for someone with ADHD and chronic pain?"
 
 ## Useful Resources
 
@@ -81,9 +99,12 @@ Please provide:
 
 ### Short-term Goals
 - [ ] Test different medical GGUF models
-- [ ] Develop effective prompt templates
+- [ ] Develop effective prompt templates for holistic patient analysis
 - [ ] Create automated PubMed integration scripts
 - [ ] Document successful research workflows
+- [ ] Build templates for common comorbidity combinations
+- [ ] Test multi-factor search strategies (drug + condition + disability)
+- [ ] Create patient context checklists
 
 ### Long-term Vision
 - [ ] Build WikiLinks-style visualization for medical research
@@ -92,7 +113,8 @@ Please provide:
 - [ ] Contribute to open-source medical AI development
 
 ## Contributing
-If you experiment with these tools and discover effective workflows, please share your findings! This is a collaborative exploration of accessible medical AI.
+If you experiment with these tools and discover effective workflows, please share your findings!
+This is a collaborative exploration of accessible medical AI.
 
 ## Related Projects
 - **Every Cure** - Professional drug repurposing platform
