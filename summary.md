@@ -1,7 +1,7 @@
 # Conversation Summary: Medical AI and Research Tools Discussion
 
 ## Participants
-- **MartinPlayZ** (You) - Interested in learning about medical AI and open-source solutions
+- **MartinPlayZ** (I) - Interested in learning about medical AI and open-source solutions
 - **meephasquestions** (meep) - Researcher passionate about learning tools and medical AI applications
 
 ## Main Topics Discussed
